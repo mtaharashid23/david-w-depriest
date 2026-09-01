@@ -56,6 +56,56 @@ function initAll() {
     initFormHandling();
     initParallax();
     initPageHeroReveal();
+    initMagneticButtons();
+    initCoverReveal();
+}
+
+// ============================================
+// BOOK COVER CURTAIN REVEAL — signature moment
+// ============================================
+function initCoverReveal() {
+    if (typeof ScrollTrigger === 'undefined') return;
+    document.querySelectorAll('.book-cover-frame').forEach(frame => {
+        const curtain = frame.querySelector('.cover-curtain');
+        const img = frame.querySelector('.book-cover-img');
+        if (!curtain || !img) return;
+
+        gsap.set(img, { filter: 'blur(10px)', scale: 1.08 });
+
+        ScrollTrigger.create({
+            trigger: frame, start: 'top 78%', once: true,
+            onEnter: () => {
+                gsap.to(curtain, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' });
+                gsap.to(img, { filter: 'blur(0px)', scale: 1, duration: 1.3, ease: 'expo.out', delay: 0.15 });
+            }
+        });
+    });
+}
+
+// ============================================
+// MAGNETIC BUTTONS — subtle pull toward cursor
+// ============================================
+function initMagneticButtons() {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    const buttons = document.querySelectorAll('.btn');
+    buttons.forEach(btn => {
+        let bounds;
+        btn.addEventListener('mouseenter', () => { bounds = btn.getBoundingClientRect(); });
+        btn.addEventListener('mousemove', (e) => {
+            if (!bounds) bounds = btn.getBoundingClientRect();
+            const relX = e.clientX - bounds.left - bounds.width / 2;
+            const relY = e.clientY - bounds.top - bounds.height / 2;
+            gsap.to(btn, {
+                x: relX * 0.28,
+                y: relY * 0.45,
+                duration: 0.5,
+                ease: 'expo.out'
+            });
+        });
+        btn.addEventListener('mouseleave', () => {
+            gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+        });
+    });
 }
 
 // ============================================

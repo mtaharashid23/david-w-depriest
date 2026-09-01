@@ -27,8 +27,8 @@
     --font-subheading: 'Rajdhani', sans-serif;
     --font-body: 'Inter', sans-serif;
 
-    --transition-fast: 0.2s ease;
-    --transition-med: 0.4s ease;
+    --transition-fast: 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    --transition-med: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     --transition-slow: 0.7s cubic-bezier(0.23, 1, 0.32, 1);
 
     --border-glow: 1px solid rgba(58,168,255,0.25);
@@ -48,6 +48,8 @@
     box-sizing: border-box;
 }
 html { scroll-behavior: auto; font-size: 16px; }
+::selection { background: var(--color-gold); color: var(--color-space-black); }
+::-moz-selection { background: var(--color-gold); color: var(--color-space-black); }
 body {
     background-color: var(--color-space-black);
     color: var(--color-silver);
@@ -792,6 +794,13 @@ body::before {
     width: 300px; max-width: 100%;
     box-shadow: 0 40px 80px rgba(0,0,0,0.8), 0 0 60px rgba(200,155,60,0.15);
     transition: transform var(--transition-med);
+    display: block;
+}
+.cover-curtain {
+    position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(155deg, var(--color-gold) 0%, var(--color-blue) 100%);
+    clip-path: inset(0 0 0 0);
+    pointer-events: none;
 }
 .book-cover-frame:hover .book-cover-img { transform: translateY(-10px) rotateY(-5deg); }
 .book-badge {
